@@ -1,4 +1,4 @@
-# opencode-plugin-openspec
+# opencode-2-plugin-openspec
 
 An OpenCode plugin that integrates OpenSpec, providing a dedicated agent for planning and specifying software architecture.
 
@@ -10,7 +10,7 @@ This plugin addresses the need for a dedicated planning mode in OpenCode.
 When using OpenCode's standard "Build mode" to create or modify OpenSpec planning documents, AI agents often attempt to start implementing code changes immediately, before the planning phase is complete. This can lead to premature coding and a lack of focus on the architectural design.
 
 **The Solution:**
-`opencode-plugin-openspec` introduces a specialized **OpenSpec Architect** agent. This agent is configured to:
+`opencode-2-plugin-openspec` introduces a specialized **OpenSpec Architect** agent. This agent is configured to:
 *   **Allow** creating and editing OpenSpec documents (e.g., `project.md`, `specs/**`).
 *   **Prevent** modifications to the implementation code.
 *   **Focus** entirely on planning and specification, ensuring a clear separation between design and implementation.
@@ -57,7 +57,7 @@ Copy the built plugin into OpenCode's global plugin directory:
 
 ```bash
 mkdir -p ~/.config/opencode/plugins
-cp dist/index.js ~/.config/opencode/plugins/opencode-plugin-openspec.js
+cp dist/index.js ~/.config/opencode/plugins/opencode-2-plugin-openspec.js
 ```
 
 For a project-only installation, copy `dist/index.js` into `<your-project>/.opencode/plugins/` instead. Then run `/reload` in OpenCode. The `openspec-plan` agent appears when the workspace contains `openspec/config.yaml` or `openspec/AGENTS.md`.
@@ -67,7 +67,7 @@ For a project-only installation, copy `dist/index.js` into `<your-project>/.open
 Copy and paste this prompt to your LLM agent (Claude Code, AmpCode, Cursor, etc.):
 
 ```
-Install opencode-plugin-openspec by following the instructions here:
+Install opencode-2-plugin-openspec by following the instructions here:
 https://raw.githubusercontent.com/nouai/opencode-plugin-openspec/opencode-2.5.0-support/README.md
 ```
 
@@ -79,7 +79,7 @@ Add the plugin package name to the `plugins` array in your `opencode.jsonc` conf
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-plugin-openspec"
+    "opencode-2-plugin-openspec"
   ]
 }
 ```
@@ -94,12 +94,12 @@ If you are an AI agent tasked with setting up this plugin, follow these steps:
 
 1.  **Locate Configuration**: Find the user's OpenCode configuration file. It is typically at `~/.config/opencode/opencode.jsonc` or `.opencode/opencode.jsonc` in the workspace root.
 2.  **Read Configuration**: Read the content of the configuration file.
-3.  **Update Configuration**: Add `"opencode-plugin-openspec"` to the `plugins` array. If the `plugins` array does not exist, create it.
+3.  **Update Configuration**: Add `"opencode-2-plugin-openspec"` to the `plugins` array. If the `plugins` array does not exist, create it.
     ```jsonc
     {
       "$schema": "https://opencode.ai/config.json",
       "plugins": [
-        "opencode-plugin-openspec"
+        "opencode-2-plugin-openspec"
       ]
     }
     ```
