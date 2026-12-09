@@ -1,6 +1,6 @@
 {
   "name": "opencode-2-plugin-openspec",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "An OpenCode plugin that integrates OpenSpec, providing a dedicated agent for planning and specifying software architecture.",
   "type": "module",
   "main": "dist/index.js",
