@@ -30,22 +30,55 @@ When using OpenCode's standard "Build mode" to create or modify OpenSpec plannin
 
 ### For Humans
 
+**OpenCode 2.5.0 support:** Use the `opencode-2.5.0-support` branch. In an existing checkout, switch to it with:
+
+```bash
+git fetch origin
+git switch opencode-2.5.0-support
+```
+
+For a fresh checkout, clone that branch directly:
+
+```bash
+git clone --branch opencode-2.5.0-support --single-branch https://github.com/nouai/opencode-plugin-openspec.git
+cd opencode-plugin-openspec
+```
+
+#### Build and copy the local version
+
+From the plugin repository root, install dependencies and build:
+
+```bash
+bun install
+bun run build
+```
+
+Copy the built plugin into OpenCode's global plugin directory:
+
+```bash
+mkdir -p ~/.config/opencode/plugins
+cp dist/index.js ~/.config/opencode/plugins/opencode-plugin-openspec.js
+```
+
+For a project-only installation, copy `dist/index.js` into `<your-project>/.opencode/plugins/` instead. Then run `/reload` in OpenCode. The `openspec-plan` agent appears when the workspace contains `openspec/config.yaml` or `openspec/AGENTS.md`.
+
 **Option 1: Let your agent do it (Recommended)**
 
 Copy and paste this prompt to your LLM agent (Claude Code, AmpCode, Cursor, etc.):
 
 ```
 Install opencode-plugin-openspec by following the instructions here:
-https://raw.githubusercontent.com/Octane0411/opencode-plugin-openspec/main/README.md
+https://raw.githubusercontent.com/nouai/opencode-plugin-openspec/opencode-2.5.0-support/README.md
 ```
 
 **Option 2: Manual Installation**
 
-Add the plugin package name to your `opencode.json` configuration file (usually located at `~/.config/opencode/opencode.json` or `.opencode/opencode.json`):
+Add the plugin package name to the `plugins` array in your `opencode.jsonc` configuration file (usually located at `~/.config/opencode/opencode.jsonc` or `.opencode/opencode.jsonc`):
 
-```json
+```jsonc
 {
-  "plugin": [
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
     "opencode-plugin-openspec"
   ]
 }
@@ -59,12 +92,13 @@ If you are an AI agent tasked with setting up this plugin, follow these steps:
 
 **IMPORTANT**: Do NOT run `npm install` or any terminal commands. You only need to edit the configuration file.
 
-1.  **Locate Configuration**: Find the user's OpenCode configuration file. It is typically at `~/.config/opencode/opencode.json` or `.opencode/opencode.json` in the workspace root.
+1.  **Locate Configuration**: Find the user's OpenCode configuration file. It is typically at `~/.config/opencode/opencode.jsonc` or `.opencode/opencode.jsonc` in the workspace root.
 2.  **Read Configuration**: Read the content of the configuration file.
-3.  **Update Configuration**: Add `"opencode-plugin-openspec"` to the `plugin` array. If the `plugin` array does not exist, create it.
-    ```json
+3.  **Update Configuration**: Add `"opencode-plugin-openspec"` to the `plugins` array. If the `plugins` array does not exist, create it.
+    ```jsonc
     {
-      "plugin": [
+      "$schema": "https://opencode.ai/config.json",
+      "plugins": [
         "opencode-plugin-openspec"
       ]
     }
@@ -84,7 +118,7 @@ If you are an AI agent tasked with setting up this plugin, follow these steps:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Octane0411/opencode-plugin-openspec.git
+   git clone https://github.com/nouai/opencode-plugin-openspec.git
    cd opencode-plugin-openspec
    ```
 
