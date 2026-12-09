@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nouai/opencode-plugin-openspec.git"
+    "url": "git+https://github.com/nouai/opencode-2-plugin-openspec.git"
   },
   "keywords": [
     "opencode",
@@ -30,9 +30,9 @@
   "author": "nouai",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/nouai/opencode-plugin-openspec/issues"
+    "url": "https://github.com/nouai/opencode-2-plugin-openspec/issues"
   },
-  "homepage": "https://github.com/nouai/opencode-plugin-openspec#readme",
+  "homepage": "https://github.com/nouai/opencode-2-plugin-openspec#readme",
   "dependencies": {
     "@opencode/plugin": "2.5.0"
   },

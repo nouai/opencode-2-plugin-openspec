@@ -40,8 +40,8 @@ git switch opencode-2.5.0-support
 For a fresh checkout, clone that branch directly:
 
 ```bash
-git clone --branch opencode-2.5.0-support --single-branch https://github.com/nouai/opencode-plugin-openspec.git
-cd opencode-plugin-openspec
+git clone --branch opencode-2.5.0-support --single-branch https://github.com/nouai/opencode-2-plugin-openspec.git
+cd opencode-2-plugin-openspec
 ```
 
 #### Build and copy the local version
@@ -68,7 +68,7 @@ Copy and paste this prompt to your LLM agent (Claude Code, AmpCode, Cursor, etc.
 
 ```
 Install opencode-2-plugin-openspec by following the instructions here:
-https://raw.githubusercontent.com/nouai/opencode-plugin-openspec/opencode-2.5.0-support/README.md
+https://raw.githubusercontent.com/nouai/opencode-2-plugin-openspec/opencode-2.5.0-support/README.md
 ```
 
 **Option 2: Manual Installation**
@@ -118,8 +118,8 @@ If you are an AI agent tasked with setting up this plugin, follow these steps:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/nouai/opencode-plugin-openspec.git
-   cd opencode-plugin-openspec
+   git clone https://github.com/nouai/opencode-2-plugin-openspec.git
+   cd opencode-2-plugin-openspec
    ```
 
 2. Install dependencies:
