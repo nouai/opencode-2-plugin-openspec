@@ -1,92 +1,72 @@
-import type { Hooks } from "@opencode-ai/plugin";
-import { isOpenSpecProject } from "./utils/detection";
 import { OPENSPEC_SYSTEM_PROMPT } from "./prompts";
 
-export function createConfigHook(ctx: { directory: string }): Hooks["config"] {
-  return async (config) => {
-    // 1. Check if this is an OpenSpec project
-    const mockCtx = { directory: ctx.directory } as any;
-    
-    const isActive = await isOpenSpecProject(mockCtx);
-    if (!isActive) {
-      return;
-    }
+type Effect = "allow" | "deny" | "ask";
+type Rule = { action: string; resource: string; effect: Effect };
 
-    // 2. Define the OpenSpec Plan Agent
-    const openSpecAgent = {
-      name: "openspec-plan",
-      mode: "primary",
-      description: "OpenSpec Architect - Plan and specify software architecture.",
-      prompt: OPENSPEC_SYSTEM_PROMPT,
-      permission: {
-        // --- Read ---
-        // Full read access; agent is trusted with the whole project
-        read: {
-          "*": "allow"
-        },
+const rule = (action: string, effect: Effect, resource = "*"): Rule => ({ action, resource, effect });
 
-        // --- Exploration tools (read-only, no side effects) ---
-        glob: "allow",
-        grep: "allow",
-        list: "allow",
-        lsp: "allow",
+// Rules are evaluated last-match-wins, so "*" denies must come first
+export const OPENSPEC_PERMISSIONS: Rule[] = [
+  rule("read", "allow"),
 
-        // --- Task management ---
-        todoread: "allow",
-        todowrite: "allow",
+  rule("glob", "allow"),
+  rule("grep", "allow"),
+  rule("list", "allow"),
+  rule("lsp", "allow"),
 
-        // --- Web & search ---
-        webfetch: "allow",
-        websearch: "allow",
-        codesearch: "allow",
+  rule("todoread", "allow"),
+  rule("todowrite", "allow"),
 
-        // --- Agent tooling ---
-        task: "allow",
-        skill: "allow",
-        question: "allow",
+  rule("webfetch", "allow"),
+  rule("websearch", "allow"),
+  rule("codesearch", "allow"),
 
-        // --- Safety guards ---
-        doom_loop: "ask",
-        external_directory: "ask",
+  rule("task", "allow"),
+  rule("skill", "allow"),
+  rule("question", "allow"),
 
-        // --- Edit: deny everything, allow only spec files ---
-        // Rules are evaluated last-match-wins, so "*": "deny" must come first
-        edit: {
-          "*": "deny",
-          "project.md": "allow",
-          "AGENTS.md": "allow",
-          "openspec/**": "allow",
-          "specs/**": "allow"
-        },
+  rule("doom_loop", "ask"),
+  rule("external_directory", "ask"),
 
-        // --- Bash: deny all by default, allow read-only filesystem + git read ---
-        bash: {
-          "*": "deny",
-          "openspec": "allow",
-          "openspec *": "allow",
-          "grep *": "allow",
-          "ls": "allow",
-          "ls *": "allow",
-          "cat *": "allow",
-          "find *": "allow",
-          "echo": "allow",
-          "echo *": "allow",
-          "pwd": "allow",
-          "which *": "allow",
-          "env": "allow",
-          "printenv *": "allow",
-          "git status*": "allow",
-          "git log*": "allow",
-          "git diff*": "allow",
-          "git show*": "allow"
-        }
-      },
-      color: "#FF6B6B" // Distinctive color for the agent
-    };
+  rule("edit", "deny"),
+  rule("edit", "allow", "project.md"),
+  rule("edit", "allow", "AGENTS.md"),
+  rule("edit", "allow", "openspec/**"),
+  rule("edit", "allow", "specs/**"),
 
-    // 3. Inject into configuration
-    const agentConfig = (config.agent || {}) as any;
-    agentConfig["openspec-plan"] = openSpecAgent;
-    config.agent = agentConfig;
-  };
+  rule("bash", "deny"),
+  ...[
+    "openspec",
+    "openspec *",
+    "grep *",
+    "ls",
+    "ls *",
+    "cat *",
+    "find *",
+    "echo",
+    "echo *",
+    "pwd",
+    "which *",
+    "env",
+    "printenv *",
+    "git status*",
+    "git log*",
+    "git diff*",
+    "git show*",
+  ].map((pattern) => rule("bash", "allow", pattern)),
+];
+
+export const OPENSPEC_AGENT_ID = "openspec-plan";
+
+export function registerOpenSpecAgent(editor: {
+  update(id: string, update: (agent: any) => void): void;
+}) {
+  editor.update(OPENSPEC_AGENT_ID, (agent) => {
+    agent.name = OPENSPEC_AGENT_ID;
+    agent.mode = "primary";
+    agent.description = "OpenSpec Architect - Plan and specify software architecture.";
+    agent.system = OPENSPEC_SYSTEM_PROMPT;
+    agent.permissions = OPENSPEC_PERMISSIONS;
+    agent.color = "#FF6B6B";
+  });
 }

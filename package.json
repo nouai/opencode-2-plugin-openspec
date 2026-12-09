@@ -4,12 +4,15 @@
   "description": "An OpenCode plugin that integrates OpenSpec, providing a dedicated agent for planning and specifying software architecture.",
   "type": "module",
   "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "bun build ./src/index.ts --outfile ./dist/index.js --target node",
-    "watch": "bun build ./src/index.ts --outfile ./dist/index.js --target node --watch",
+    "build": "bun build ./src/index.ts --outfile ./dist/index.js --target node --external @opencode/plugin",
+    "watch": "bun build ./src/index.ts --outfile ./dist/index.js --target node --external @opencode/plugin --watch",
     "prepublishOnly": "bun run build"
   },
   "repository": {
@@ -30,12 +33,17 @@
     "url": "https://github.com/Octane0411/opencode-plugin-openspec/issues"
   },
   "homepage": "https://github.com/Octane0411/opencode-plugin-openspec#readme",
-  "peerDependencies": {
-    "@opencode-ai/plugin": "^1.1.19",
-    "@opencode-ai/sdk": "^1.1.19"
+  "dependencies": {
+    "@opencode/plugin": "2.5.0"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.1",
+    "glob": "14.0.6",
+    "minimatch": "11.0.10",
+    "tar": "8.0.2"
   },
   "devDependencies": {
-    "bun-types": "latest",
-    "typescript": "^5.0.0"
+    "@types/node": "25.0.9",
+    "typescript": "5.9.3"
   }
 }
